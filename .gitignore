@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# designer sources — huge (PSD inside), kept locally only; the site uses the optimised files in public/
+*.pdf
+/*.ttf
+/*.otf

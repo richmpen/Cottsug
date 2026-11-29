@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cottsug — Commission Price List</title>
+  <meta name="description" content="Hi, I’m Cottsug, an artist — here you can check out my commission price list, portfolio and terms.">
+  <meta name="theme-color" content="#121407">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cottsug — Commission Price List">
+  <meta property="og:description" content="Bust, half-body and full-body illustrations. Portfolio, prices and commission terms.">
+  <meta property="og:image" content="%SITE_URL%img/og.jpg">
+  <meta property="og:url" content="%SITE_URL%">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/bergamasco-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/boheme-floral.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/img/hero-1920.webp" imagesrcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero.webp 2834w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ═════════════ HEADER ═════════════ -->
+  <header class="header" data-header>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="#price"><span class="roll" data-text="Price">Price</span></a>
+      <a class="nav__link" href="#portfolio"><span class="roll" data-text="Portfolio">Portfolio</span></a>
+      <a class="nav__link" href="#terms"><span class="roll" data-text="Terms">Terms</span></a>
+      <a class="nav__link" href="#social"><span class="roll" data-text="Social media">Social media</span></a>
+      <a class="nav__link nav__link--order" href="%LINK_ORDER%" target="_blank" rel="noopener"><span class="roll" data-text="Order">Order</span></a>
+    </nav>
+    <a class="header__order" href="%LINK_ORDER%" target="_blank" rel="noopener">Order</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-burger>
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" data-menu aria-hidden="true">
+    <nav class="menu__nav" aria-label="Mobile">
+      <a class="menu__link" href="#price">Price</a>
+      <a class="menu__link" href="#portfolio">Portfolio</a>
+      <a class="menu__link" href="#terms">Terms</a>
+      <a class="menu__link" href="#social">Social media</a>
+      <a class="menu__link menu__link--order" href="%LINK_ORDER%" target="_blank" rel="noopener">Order</a>
+    </nav>
+    <img class="menu__star" src="/img/star-115.webp" alt="" width="115" height="232">
+  </div>
+
+  <main>
+    <!-- ═════════════ HERO ═════════════ -->
+    <div class="hero-wrap">
+      <section class="hero" aria-labelledby="hero-title" data-hero>
+        <div class="hero__bg" data-hero-bg>
+          <img src="/img/hero-1920.webp"
+               srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero.webp 2834w"
+               sizes="100vw" width="2834" height="1504" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero__arch" data-arch aria-hidden="true">
+          <svg class="hero__arch-svg" preserveAspectRatio="none"><path data-arch-path /></svg>
+        </div>
+        <div class="hero__content">
+          <h1 class="hero__title" id="hero-title"><span class="hero__title-text" data-hero-title>Price list</span></h1>
+          <p class="hero__lead" data-hero-lead>Hi, I’m Cottsug, an artist — here you<br> can check out my price list.</p>
+        </div>
+      </section>
+      <div class="capsule hero__capsule" aria-hidden="true"><img class="capsule__star" src="/img/star.webp" alt="" width="228" height="460"></div>
+      <img class="pearls pearls--hero" src="/img/pearls-hero-700.webp" srcset="/img/pearls-hero-700.webp 700w, /img/pearls-hero.webp 1366w" sizes="(max-width: 767px) 60vw, 48vw" width="1366" height="1269" alt="" aria-hidden="true" data-parallax="-8">
+    </div>
+
+    <!-- ═════════════ NAVIGATION ═════════════ -->
+    <section class="section navsec" aria-labelledby="nav-title">
+      <h2 class="title" id="nav-title" data-split>Navigation</h2>
+      <nav class="badges" aria-label="Sections" data-badges>
+        <a class="badge badge--heart" href="#price"><span class="badge__inner"><img src="/img/heart-200.webp" srcset="/img/heart-200.webp 200w, /img/heart.webp 381w" sizes="(max-width: 767px) 34vw, 14vw" width="381" height="351" alt=""><span class="badge__label">Price</span></span></a>
+        <a class="badge badge--seal" href="#terms"><span class="badge__inner"><img src="/img/seal-180.webp" srcset="/img/seal-180.webp 180w, /img/seal.webp 349w" sizes="(max-width: 767px) 32vw, 13vw" width="349" height="359" alt=""><span class="badge__label">Terms</span></span></a>
+        <a class="badge badge--heart" href="#portfolio"><span class="badge__inner"><img src="/img/heart-200.webp" srcset="/img/heart-200.webp 200w, /img/heart.webp 381w" sizes="(max-width: 767px) 34vw, 14vw" width="381" height="351" alt=""><span class="badge__label">Arts</span></span></a>
+        <a class="badge badge--seal" href="%LINK_ORDER%" target="_blank" rel="noopener"><span class="badge__inner"><img src="/img/seal-180.webp" srcset="/img/seal-180.webp 180w, /img/seal.webp 349w" sizes="(max-width: 767px) 32vw, 13vw" width="349" height="359" alt=""><span class="badge__label">Order</span></span></a>
+      </nav>
+    </section>
+
+    <!-- ═════════════ PRICE ═════════════ -->
+    <section class="section price" id="price" aria-labelledby="price-title">
+      <div class="glow glow--price" aria-hidden="true"></div>
+      <h2 class="title" id="price-title" data-split>Price list</h2>
+      <img class="divider" src="/img/divider.webp" width="987" height="13" alt="" aria-hidden="true">
+
+      <div class="cards" data-cards>
+        <div class="card-back" aria-hidden="true"></div>
+        <div class="card-front">
+          <ul class="price-list">
+            <li class="row row--main"><span class="row__name">Bust</span><span class="row__dots"></span><span class="row__price">$100</span></li>
+            <li class="row row--extra"><span class="row__name">extra character</span><span class="row__dots"></span><span class="row__price">$80</span></li>
+            <li class="row row--main"><span class="row__name">Half-body</span><span class="row__dots"></span><span class="row__price">$140</span></li>
+            <li class="row row--extra"><span class="row__name">extra character</span><span class="row__dots"></span><span class="row__price">$120</span></li>
+            <li class="row row--main"><span class="row__name">Full-body</span><span class="row__dots"></span><span class="row__price">$170</span></li>
+            <li class="row row--extra"><span class="row__name">extra character</span><span class="row__dots"></span><span class="row__price">$130</span></li>
+            <li class="row row--main row--addon"><span class="row__name">Background</span><span class="row__dots"></span><span class="row__price">$50+</span></li>
+            <li class="row row--main row--addon"><span class="row__name">Animals</span><span class="row__dots"></span><span class="row__price">$40+</span></li>
+          </ul>
+          <p class="price-note">*Unlicensed use: posting on social media for personal, non-commercial<br> purposes is allowed. For commercial use, please refer to the “Terms”&nbsp;section.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════ PORTFOLIO ═════════════ -->
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <h2 class="title" id="portfolio-title" data-split>Portfolio</h2>
+
+      <div class="slider" data-slider aria-roledescription="carousel" aria-label="Selected works">
+        <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Previous work" data-prev>
+          <img src="/img/flare-left-200.webp" srcset="/img/flare-left-200.webp 200w, /img/flare-left.webp 396w" sizes="200px" width="396" height="228" alt="">
+        </button>
+        <div class="slider__viewport" data-viewport>
+          <ul class="works" data-works>
+          <!--WORKS-->
+          </ul>
+        </div>
+        <button class="slider__arrow slider__arrow--next" type="button" aria-label="Next work" data-next>
+          <img src="/img/flare-right-200.webp" srcset="/img/flare-right-200.webp 200w, /img/flare-right.webp 396w" sizes="200px" width="396" height="228" alt="">
+        </button>
+      </div>
+
+      <div class="capsule portfolio__capsule" aria-hidden="true"><img class="capsule__star" src="/img/star.webp" alt="" width="228" height="460"></div>
+
+      <button class="btn-ghost" type="button" data-open-gallery>
+        <span class="btn-ghost__fill" aria-hidden="true"></span>
+        <span class="btn-ghost__text">View all works</span>
+        <span class="btn-ghost__count" data-works-count></span>
+      </button>
+    </section>
+
+    <!-- ═════════════ TERMS ═════════════ -->
+    <section class="section terms" id="terms" aria-labelledby="terms-title">
+      <div class="glow glow--terms" aria-hidden="true"></div>
+      <h2 class="title" id="terms-title" data-split>Terms</h2>
+      <img class="divider" src="/img/divider.webp" width="987" height="13" alt="" aria-hidden="true">
+
+      <div class="env-stage" data-env-stage>
+        <div class="env" data-env>
+          <img class="env__pearls" src="/img/pearls-terms-1650.webp" srcset="/img/pearls-terms-1650.webp 1650w, /img/pearls-terms.webp 3301w" sizes="115vw" width="3301" height="1388" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="env__back" src="/img/env-back-1100.webp" srcset="/img/env-back-1100.webp 1100w, /img/env-back.webp 2002w" sizes="(max-width: 767px) 100vw, 70vw" width="2002" height="1458" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+          <div class="env__box" data-env-box>
+            <img class="env__inside" src="/img/env-inside-1000.webp" srcset="/img/env-inside-1000.webp 1000w, /img/env-inside.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+            <div class="env__flap" data-flap aria-hidden="true">
+              <div class="env__face env__face--front">
+                <img src="/img/env-flap-1000.webp" srcset="/img/env-flap-1000.webp 1000w, /img/env-flap.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="env__face env__face--back">
+                <img src="/img/env-flap-inner-1000.webp" srcset="/img/env-flap-inner-1000.webp 1000w, /img/env-flap-inner.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="env__flap-shadow" data-flap-shadow aria-hidden="true"></div>
+
+            <div class="letter-clip" data-letter-clip>
+              <article class="letter" id="terms-letter" data-letter aria-label="Commission terms">
+                <div class="letter__inner">
+                  <h3 class="letter__title">Terms</h3>
+
+                  <h4 class="letter__h">1. Where Do We Start?</h4>
+                  <p>I’d love to hear a detailed description of your idea and see any references you may have. This will help me better understand your vision, preferences, and the result you’re hoping to achieve.</p>
+
+                  <h4 class="letter__h">2. The Creative Process &amp; Revisions</h4>
+                  <p>I always share work-in-progress updates, from the initial sketches to the base colors, so you can follow the creative process and share your feedback along the way.</p>
+                  <p>Revisions during the initial sketch stage are free of charge. Once the colored sketch has been approved, additional revisions cost between $20 and $70, depending on the complexity and extent of the changes.</p>
+
+                  <h4 class="letter__h">3. Payment</h4>
+                  <p>Payment is split into two installments:</p>
+                  <ul class="letter__steps">
+                    <li>50% upfront, before the work begins;</li>
+                    <li>50% after the sketch has been approved.</li>
+                  </ul>
+                  <p>I start working on your commission as soon as the initial payment is received.</p>
+
+                  <h4 class="letter__h">4. Timeline &amp; Deadlines</h4>
+                  <p>The estimated turnaround time is at least 3 weeks, depending on the complexity of the project and my current workload.</p>
+                  <p>If you need your illustration on a tight deadline, the commission price will be doubled.</p>
+
+                  <h4 class="letter__h">5. Refund Policy</h4>
+                  <p>Please note that once work on your commission has begun, the initial deposit is non-refundable.</p>
+
+                  <h4 class="letter__h">6. Commercial Use</h4>
+                  <ul class="letter__list">
+                    <li><b>20%</b> — online marketing, social media for business, promotional use.</li>
+                    <li><b>50%</b> — for use in book interiors, cards, stickers and similar printed or digital materials.</li>
+                    <li><b>80%</b> — for book covers, endpapers, dust jackets.</li>
+                    <li><b>100%</b> — full commercial use: promo, merch, print/digital products, book interiors, cards, stickers, covers, dust jackets, endpapers.</li>
+                  </ul>
+
+                  <button class="letter__close" type="button" data-env-close>
+                    <span>Fold the letter back</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <img class="env__pocket" src="/img/env-pocket-1000.webp" srcset="/img/env-pocket-1000.webp 1000w, /img/env-pocket.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" aria-hidden="true" loading="lazy" decoding="async">
+
+            <button class="env__open" type="button" data-env-open aria-expanded="false" aria-controls="terms-letter">
+              <span class="sr-only">Open the envelope to read the terms</span>
+              <span class="env__ring" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <p class="env-hint" data-env-hint aria-hidden="true">tap the seal</p>
+      </div>
+    </section>
+
+    <!-- ═════════════ COMMISSION ═════════════ -->
+    <section class="commission" aria-label="Commission art">
+      <a class="commission__link" href="%LINK_ORDER%" target="_blank" rel="noopener" data-commission>
+        <span class="commission__bg" aria-hidden="true" data-parallax-bg><img src="/img/commission-1440.webp" srcset="/img/commission-800.webp 800w, /img/commission-1440.webp 1440w, /img/commission.webp 2877w" sizes="100vw" width="2877" height="457" alt="" loading="lazy" decoding="async"></span>
+        <span class="commission__sheen" aria-hidden="true"></span>
+        <img class="commission__star" src="/img/star-lg.webp" width="348" height="703" alt="" aria-hidden="true">
+        <span class="commission__text">
+          <span class="commission__label">Commission art</span>
+          <span class="commission__sub" aria-hidden="true">order on Instagram <i>→</i></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ═════════════ NAVIGATION (bottom) ═════════════ -->
+    <section class="section navsec navsec--bottom" aria-label="Sections">
+      <nav class="badges" aria-label="Sections (bottom)" data-badges>
+        <a class="badge badge--heart" href="#price"><span class="badge__inner"><img src="/img/heart-200.webp" srcset="/img/heart-200.webp 200w, /img/heart.webp 381w" sizes="(max-width: 767px) 34vw, 14vw" width="381" height="351" alt="" loading="lazy"><span class="badge__label">Price</span></span></a>
+        <a class="badge badge--seal" href="#terms"><span class="badge__inner"><img src="/img/seal-180.webp" srcset="/img/seal-180.webp 180w, /img/seal.webp 349w" sizes="(max-width: 767px) 32vw, 13vw" width="349" height="359" alt="" loading="lazy"><span class="badge__label">Terms</span></span></a>
+        <a class="badge badge--heart" href="#portfolio"><span class="badge__inner"><img src="/img/heart-200.webp" srcset="/img/heart-200.webp 200w, /img/heart.webp 381w" sizes="(max-width: 767px) 34vw, 14vw" width="381" height="351" alt="" loading="lazy"><span class="badge__label">Arts</span></span></a>
+        <a class="badge badge--seal" href="%LINK_ORDER%" target="_blank" rel="noopener"><span class="badge__inner"><img src="/img/seal-180.webp" srcset="/img/seal-180.webp 180w, /img/seal.webp 349w" sizes="(max-width: 767px) 32vw, 13vw" width="349" height="359" alt="" loading="lazy"><span class="badge__label">Order</span></span></a>
+      </nav>
+    </section>
+  </main>
+
+  <!-- ═════════════ FOOTER ═════════════ -->
+  <footer class="footer" id="social">
+    <div class="footer__line" aria-hidden="true"></div>
+    <ul class="socials">
+      <li><a class="social" href="%LINK_INSTAGRAM%" target="_blank" rel="noopener"><span class="social__k">inst:</span> <span class="roll" data-text="cottsug">cottsug</span></a></li>
+      <li><a class="social" href="%LINK_X%" target="_blank" rel="noopener"><span class="social__k">x:</span> <span class="roll" data-text="cottsug">cottsug</span></a></li>
+      <li><a class="social" href="%LINK_TIKTOK%" target="_blank" rel="noopener"><span class="social__k">tiktok:</span> <span class="roll" data-text="cottsug">cottsug</span></a></li>
+    </ul>
+  </footer>
+
+  <!-- ═════════════ GALLERY + LIGHTBOX ═════════════ -->
+  <div class="gallery" data-gallery role="dialog" aria-modal="true" aria-label="All works" aria-hidden="true">
+    <div class="gallery__head">
+      <p class="gallery__title">All works</p>
+      <button class="icon-btn" type="button" aria-label="Close gallery" data-gallery-close><span></span><span></span></button>
+    </div>
+    <div class="gallery__scroll" data-gallery-scroll>
+      <ul class="gallery__grid" data-gallery-grid></ul>
+    </div>
+  </div>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Artwork" aria-hidden="true">
+    <div class="lightbox__backdrop" data-lb-backdrop></div>
+    <button class="lightbox__arrow lightbox__arrow--prev" type="button" aria-label="Previous work" data-lb-prev><img src="/img/flare-left-200.webp" alt="" width="200" height="115"></button>
+    <button class="lightbox__arrow lightbox__arrow--next" type="button" aria-label="Next work" data-lb-next><img src="/img/flare-right-200.webp" alt="" width="200" height="115"></button>
+    <button class="icon-btn lightbox__close" type="button" aria-label="Close" data-lb-close><span></span><span></span></button>
+    <p class="lightbox__counter" data-lb-counter></p>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
