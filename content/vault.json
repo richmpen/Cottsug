@@ -1,1 +1,7 @@
-{}
+{
+  "v": 1,
+  "iterations": 600000,
+  "salt": "2e97a8c02cbca396fd7e59951b704d37",
+  "iv": "3402b1fe3a324cd32c8d7932",
+  "data": "wo6rrR47oYSoAJUpxONw32r12xJsnihgcerWDyiNoZccPs+ZKM/zGoRSgJP5Id/xKl1IISB/nzM4Y/6gUmq+EW1vBc0tJXySfG9MmOZKsRiqpra/o/NjumYRCq+AP12Lk4JQpcBJ/iqzEPXVDA=="
+}
