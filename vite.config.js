@@ -27,10 +27,10 @@ function siteContent() {
         .replace('<!--WORKS-->', items)
     },
     configureServer(server) {
-      // reload the page when the admin panel (or you) edits content/*.json
+      // reload the page when the portfolio or links change (they are baked into index.html)
       server.watcher.add(path.join(root, 'content'))
       server.watcher.on('change', (f) => {
-        if (f.replace(/\\/g, '/').includes('/content/')) server.ws.send({ type: 'full-reload' })
+        if (/\/content\/(works|site)\.json$/.test(f.replace(/\\/g, '/'))) server.ws.send({ type: 'full-reload' })
       })
 
       // local backend for the admin panel (dev only): read / write content + images

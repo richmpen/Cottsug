@@ -126,6 +126,47 @@ export const checkPassword = async (pw) => (await hashPassword(pw)) === settings
 
 export async function newPasswordSettings(password) {
   const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)))
-  const iterations = settings.iterations
+  const iterations = Math.max(settings.iterations, 600000)
   return { ...settings, salt, iterations, passwordHash: await hashPassword(password, salt, iterations) }
+}
+
+// ---------- shared token (encrypted with the admin password) ----------
+// content/vault.json is public, so the token is stored only as AES-256-GCM
+// ciphertext; the key is derived from the password (PBKDF2, own salt).
+const VAULT_ITERATIONS = 600000
+const toB64 = (bytes) => btoa(String.fromCharCode(...bytes))
+const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+
+async function vaultKey(password, salt, iterations) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])
+}
+
+export async function sealToken(token, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16))
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const key = await vaultKey(password, salt, VAULT_ITERATIONS)
+  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(token)))
+  return { v: 1, iterations: VAULT_ITERATIONS, salt: bytesToHex(salt), iv: bytesToHex(iv), data: toB64(data) }
+}
+
+/** @returns the token, or null if there is none / it was sealed with another password */
+export async function openVault(vault, password) {
+  if (!vault?.data) return null
+  try {
+    const key = await vaultKey(password, hexToBytes(vault.salt), vault.iterations)
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: hexToBytes(vault.iv) }, key, fromB64(vault.data))
+    return new TextDecoder().decode(plain)
+  } catch {
+    return null
+  }
+}
+
+/** Read at login time (not bundled), so a freshly saved token works everywhere right away. */
+export async function loadVault() {
+  try {
+    return JSON.parse(await readFile('content/vault.json'))
+  } catch {
+    return null
+  }
 }

@@ -1,11 +1,11 @@
 import './admin.css'
 import { lockScroll, unlockScroll } from '../scroll.js'
 import {
-  blobToB64, checkPassword, checkToken, commit, getToken, isDev, newPasswordSettings, readFile, repo, setToken, textToB64,
+  blobToB64, checkPassword, checkToken, commit, getToken, isDev, loadVault, newPasswordSettings, openVault, readFile, repo,
+  sealToken, setToken, textToB64,
 } from './backend.js'
 import { prepareImage, slug } from './images.js'
 
-const SESSION_KEY = 'cottsug-admin-unlocked'
 const DEFAULT_ALT = 'Illustration by Cottsug'
 const LINKS = [
   ['order', 'Order (кнопки «Order» и баннер Commission art)'],
@@ -17,9 +17,12 @@ const LINKS = [
 let root = null
 let open = false
 
+// the password stays in memory only (until the page is reloaded): it is needed
+// to encrypt the shared token
+let password = null
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const unlocked = () => { try { return sessionStorage.getItem(SESSION_KEY) === '1' } catch { return false } }
-const setUnlocked = () => { try { sessionStorage.setItem(SESSION_KEY, '1') } catch { /* ignore */ } }
+const jsonFile = (path, data) => ({ path, content: textToB64(JSON.stringify(data, null, 2) + '\n') })
 
 export function openAdmin() {
   if (open) return
@@ -27,7 +30,7 @@ export function openAdmin() {
   lockScroll()
   if (!root) build()
   root.classList.add('is-open')
-  if (unlocked()) showPanel()
+  if (password) showPanel()
   else showLogin()
 }
 
@@ -45,6 +48,8 @@ const state = {
   site: null,
   siteOriginal: '',
   adminSettings: null, // set when the password is changed
+  vault: null,         // re-encrypted shared token (with a password change)
+  newPassword: null,
   loaded: false,
   dirty() {
     return (
@@ -106,16 +111,16 @@ function build() {
           ${isDev ? `<p class="adm__note">Сейчас открыт локальный сервер: изменения сохраняются прямо в папку проекта (<code>content/</code>, <code>public/works/</code>). На GitHub Pages панель публикует изменения коммитом в репозиторий.</p>` : ''}
           <div class="adm__fields">
             <label class="adm__field">
-              <span>GitHub-токен <small>хранится только в этом браузере</small></span>
+              <span>GitHub-токен <small>сохраняется зашифрованным вашим паролем — на других устройствах подставится сам после входа</small></span>
               <input class="adm__input" type="password" data-token placeholder="github_pat_…" autocomplete="off" spellcheck="false">
             </label>
             <div class="adm__row">
-              <button class="adm__btn" type="button" data-token-save>Сохранить токен</button>
-              <button class="adm__btn adm__btn--ghost" type="button" data-token-clear>Удалить</button>
+              <button class="adm__btn" type="button" data-token-save>Сохранить для всех устройств</button>
+              <button class="adm__btn adm__btn--ghost" type="button" data-token-clear>Удалить везде</button>
               <span class="adm__hint" data-token-state></span>
             </div>
             <details class="adm__help">
-              <summary>Как получить токен (1 раз на устройство)</summary>
+              <summary>Как получить токен (нужно один раз)</summary>
               <ol>
                 <li>Открой <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate</a>.</li>
                 <li>Repository access: <b>Only select repositories</b> → <b>${esc(repo.split('/')[1])}</b>.</li>
@@ -151,9 +156,15 @@ function build() {
     const err = root.querySelector('[data-login-err]')
     err.textContent = ''
     try {
-      if (await checkPassword(form.password.value)) {
-        setUnlocked()
+      const pw = form.password.value
+      if (await checkPassword(pw)) {
+        password = pw
         form.reset()
+        // pick up the shared token on a new device
+        if (!getToken()) {
+          const token = await openVault(await loadVault(), pw)
+          if (token) setToken(token)
+        }
         showPanel()
       } else {
         err.textContent = 'Неверный пароль'
@@ -234,21 +245,36 @@ function build() {
   const tokenInput = root.querySelector('[data-token]')
   const tokenState = root.querySelector('[data-token-state]')
   root.querySelector('[data-token-save]').addEventListener('click', async () => {
-    setToken(tokenInput.value)
-    tokenInput.value = ''
+    const value = tokenInput.value.trim()
+    if (!value) return (tokenState.textContent = 'Вставь токен')
+    const previous = getToken()
+    setToken(value)
     tokenState.textContent = 'Проверяю…'
     try {
-      await checkToken()
-      tokenState.textContent = '✓ токен работает'
+      if (!isDev) await checkToken()
+      tokenState.textContent = 'Шифрую и сохраняю…'
+      await commit({ message: 'Admin: store encrypted access token', files: [jsonFile('content/vault.json', await sealToken(value, password))] })
+      tokenInput.value = ''
+      tokenState.textContent = '✓ сохранён — на других устройствах подставится сам после входа по паролю'
       await load()
     } catch (e) {
+      setToken(previous)
       tokenState.textContent = e.message
     }
     refresh()
   })
-  root.querySelector('[data-token-clear]').addEventListener('click', () => {
-    setToken('')
-    tokenState.textContent = 'Токен удалён'
+  root.querySelector('[data-token-clear]').addEventListener('click', async () => {
+    if (!confirm('Удалить токен с этого и всех остальных устройств?')) return
+    try {
+      if (getToken() || isDev) {
+        tokenState.textContent = 'Удаляю…'
+        await commit({ message: 'Admin: remove access token', files: [jsonFile('content/vault.json', {})] })
+      }
+      setToken('')
+      tokenState.textContent = 'Токен удалён везде'
+    } catch (e) {
+      tokenState.textContent = e.message
+    }
     refresh()
   })
 
@@ -260,6 +286,9 @@ function build() {
     if (a.length < 6) return (out.textContent = 'Минимум 6 символов')
     if (a !== b) return (out.textContent = 'Пароли не совпадают')
     state.adminSettings = await newPasswordSettings(a)
+    // the shared token is re-encrypted with the new password in the same commit
+    state.vault = getToken() ? await sealToken(getToken(), a) : {}
+    state.newPassword = a
     out.textContent = 'Готово — нажми «Опубликовать»'
     root.querySelector('[data-pw1]').value = root.querySelector('[data-pw2]').value = ''
     refresh()
@@ -277,7 +306,7 @@ function showLogin() {
 async function showPanel() {
   root.querySelector('[data-login]').hidden = true
   root.querySelector('[data-panel]').hidden = false
-  root.querySelector('[data-token-state]').textContent = getToken() ? 'токен сохранён' : isDev ? '' : 'токен не добавлен'
+  root.querySelector('[data-token-state]').textContent = getToken() ? '✓ токен подключён' : isDev ? '' : 'токен ещё не добавлен — вставь его один раз'
   if (!state.loaded) await load()
   refresh()
 }
@@ -383,7 +412,8 @@ async function publish() {
       files.push({ path: 'content/site.json', content: textToB64(JSON.stringify(state.site, null, 2) + '\n') })
     }
     if (state.adminSettings) {
-      files.push({ path: 'content/admin.json', content: textToB64(JSON.stringify(state.adminSettings, null, 2) + '\n') })
+      files.push(jsonFile('content/admin.json', state.adminSettings))
+      files.push(jsonFile('content/vault.json', state.vault || {}))
     }
 
     const added = state.works.filter((w) => w._new).length
@@ -393,7 +423,10 @@ async function publish() {
     state.works.forEach((w) => delete w._new)
     state.original = next
     state.siteOriginal = JSON.stringify(state.site)
+    if (state.adminSettings) password = state.newPassword
     state.adminSettings = null
+    state.vault = null
+    state.newPassword = null
     renderWorks()
     status(
       isDev
