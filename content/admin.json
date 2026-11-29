@@ -1,7 +1,7 @@
 {
   "repo": "richmpen/Cottsug",
   "branch": "main",
-  "salt": "d307d61aa634e1b9ff2c287dfc16f91b",
+  "salt": "baaf3c1abfb14ebbbb6d800f210b5332",
   "iterations": 150000,
-  "passwordHash": "5bc5c272254b119d5c71100dfd05b40b94125624e95eefc397741c8b693f54a5"
+  "passwordHash": "d2aa59c01404cc253467131ec721b366ac936937e1e3287271fd7baff781f400"
 }
