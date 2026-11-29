@@ -22,6 +22,7 @@ export function initEnvelope() {
   const env = stage.querySelector('[data-env]')
   const box = env.querySelector('[data-env-box]')
   const flap = box.querySelector('[data-flap]')
+  const flapWrap = box.querySelector('[data-flap-wrap]')
   const shadow = box.querySelector('[data-flap-shadow]')
   const letter = box.querySelector('[data-letter]')
   const btnOpen = box.querySelector('[data-env-open]')
@@ -29,8 +30,6 @@ export function initEnvelope() {
   const hint = stage.querySelector('[data-env-hint]')
 
   gsap.set(flap, { '--flap': '0deg', '--shade-front': 0, '--shade-back': 0.7 })
-  gsap.set(letter, { '--letter-y': '0px' })
-  gsap.set(stage, { '--stage-extra': '0px' })
 
   let tl = null
   let open = false
@@ -45,29 +44,29 @@ export function initEnvelope() {
     const envYFinal = Math.max(finalTop + letterH - tuck, envH * 0.9)
     const envYRoom = Math.min(envYFinal, envH * 0.92)   // room for the flap to swing up
     const letterYFinal = finalTop - envYFinal - letterTop0
+    const closedH = envH * 1.2                           // matches .env-stage height in CSS
 
+    // Only transforms, opacity and the flap's own variables are animated (no
+    // inherited custom properties on big subtrees → no per-frame style recalcs).
     const t = gsap.timeline({ paused: true })
-    // 1. seal press
-    t.to(box, { scale: 0.982, duration: 0.16, ease: 'power2.out' }, 0)
-      .to(box, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)' }, 0.16)
-      .to(hint, { autoAlpha: 0, duration: 0.3 }, 0)
+    t.to(hint, { autoAlpha: 0, duration: 0.3 }, 0)
 
     // 2. make room + flap swing
     const A = 0.28
     t.to(env, { y: envYRoom, duration: 1.2, ease: 'power3.inOut' }, A)
-      .to(stage, { '--stage-extra': `${envYRoom}px`, duration: 1.2, ease: 'power3.inOut' }, A)
+      .fromTo(stage, { height: closedH }, { height: closedH + envYRoom, duration: 1.2, ease: 'power3.inOut' }, A)
       .to(flap, { '--flap': '180deg', duration: 1.3, ease: 'power2.inOut' }, A + 0.05)
       .to(flap, { '--shade-front': 0.62, duration: 0.65, ease: 'power1.in' }, A + 0.05)
-      .set(flap, { zIndex: 2 }, A + 0.05 + 0.65)
+      .set(flapWrap, { zIndex: 2 }, A + 0.05 + 0.65)
       .fromTo(flap, { '--shade-back': 0.72 }, { '--shade-back': 0.1, duration: 0.65, ease: 'power1.out', immediateRender: false }, A + 0.7)
       .fromTo(shadow, { opacity: 0, y: 0 }, { opacity: 0.5, y: envH * 0.06, duration: 0.42, ease: 'power1.out', immediateRender: false }, A + 0.05)
       .to(shadow, { opacity: 0, duration: 0.3, ease: 'power1.in' }, A + 0.47)
 
     // 3. letter out, envelope sinks below it
     const B = A + 1.15
-    t.to(letter, { '--letter-y': `${letterYFinal}px`, duration: 1.6, ease: 'power3.inOut' }, B)
+    t.to(letter, { y: letterYFinal, duration: 1.6, ease: 'power3.inOut' }, B)
       .to(env, { y: envYFinal, duration: 1.6, ease: 'power3.inOut' }, B)
-      .to(stage, { '--stage-extra': `${envYFinal}px`, duration: 1.6, ease: 'power3.inOut' }, B)
+      .to(stage, { height: closedH + envYFinal, duration: 1.6, ease: 'power3.inOut' }, B)
     return t
   }
 
@@ -107,6 +106,7 @@ export function initEnvelope() {
     if (!open || busy || !tl) return
     busy = true
     const done = () => {
+      gsap.set(stage, { clearProps: 'height' })
       open = false
       busy = false
       env.classList.remove('is-open')

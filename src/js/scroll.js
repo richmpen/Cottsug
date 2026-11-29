@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 
 export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+// phones / tablets: native (threaded) scrolling — scroll-linked JS effects would lag a frame behind and jitter
+export const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches
 
 let lenis
 let locks = 0

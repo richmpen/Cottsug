@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preload" href="/fonts/bergamasco-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/boheme-floral.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/img/hero-1920.webp" imagesrcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero.webp 2834w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="/img/hero-1920.webp" imagesrcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero.webp 2834w" imagesizes="(max-width: 767px) 190vh, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
@@ -55,7 +55,7 @@
         <div class="hero__bg" data-hero-bg>
           <img src="/img/hero-1920.webp"
                srcset="/img/hero-800.webp 800w, /img/hero-1280.webp 1280w, /img/hero-1920.webp 1920w, /img/hero.webp 2834w"
-               sizes="100vw" width="2834" height="1504" alt="" fetchpriority="high" decoding="async">
+               sizes="(max-width: 767px) 190vh, 100vw" width="2834" height="1504" alt="" fetchpriority="high" decoding="async">
         </div>
         <div class="hero__arch" data-arch aria-hidden="true">
           <svg class="hero__arch-svg" preserveAspectRatio="none"><path data-arch-path /></svg>
@@ -145,13 +145,15 @@
           <div class="env__box" data-env-box>
             <img class="env__inside" src="/img/env-inside-1000.webp" srcset="/img/env-inside-1000.webp 1000w, /img/env-inside.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
-            <div class="env__flap" data-flap aria-hidden="true">
+            <div class="env__flap-wrap" data-flap-wrap aria-hidden="true">
+            <div class="env__flap" data-flap>
               <div class="env__face env__face--front">
                 <img src="/img/env-flap-1000.webp" srcset="/img/env-flap-1000.webp 1000w, /img/env-flap.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" loading="lazy" decoding="async">
               </div>
               <div class="env__face env__face--back">
                 <img src="/img/env-flap-inner-1000.webp" srcset="/img/env-flap-inner-1000.webp 1000w, /img/env-flap-inner.webp 1841w" sizes="(max-width: 767px) 92vw, 64vw" width="1841" height="1111" alt="" loading="lazy" decoding="async">
               </div>
+            </div>
             </div>
             <div class="env__flap-shadow" data-flap-shadow aria-hidden="true"></div>
 

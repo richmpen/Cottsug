@@ -71,6 +71,7 @@ html.lenis, html.lenis body { height: auto; }
 [data-lenis-prevent] { overscroll-behavior: contain; }
 
 .grain { position: fixed; inset: 0; z-index: 200; pointer-events: none; background: url('/img/grain.webp') 0 0 / 256px; opacity: .03; }
+@media (hover: none) { .grain { display: none; } }
 
 /* roll-on-hover text (letters are split by JS) */
 .roll { display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.25; height: 1.25em; white-space: nowrap; }
@@ -305,21 +306,23 @@ html.lenis, html.lenis body { height: auto; }
    Terms — envelope
    ========================================================================== */
 .terms { padding-top: calc(var(--u) * 84); }
-.env-stage { position: relative; margin-top: calc(var(--u) * 67); height: calc(var(--env-w) * .7242 + var(--stage-extra, 0px)); }
+.env-stage { position: relative; margin-top: calc(var(--u) * 67); height: calc(var(--env-w) * .7242); }
 .env { position: absolute; left: 50%; top: 0; width: var(--env-w); margin-left: calc(var(--env-w) / -2); will-change: transform; }
 .env__pearls { position: absolute; left: -44.7%; top: -21.24%; width: 179.3%; z-index: 0; max-width: none; pointer-events: none; }
 .env__back { position: absolute; left: -4.67%; top: -11.25%; width: 108.75%; z-index: 1; max-width: none; pointer-events: none; filter: drop-shadow(0 calc(var(--u) * 14) calc(var(--u) * 26) rgb(0 0 0 / .45)); }
-.env__box { position: relative; z-index: 2; width: 100%; aspect-ratio: 1841 / 1111; perspective: calc(var(--env-w) * 2.4); perspective-origin: 50% 0; container-type: inline-size; }
+.env__box { position: relative; z-index: 2; width: 100%; aspect-ratio: 1841 / 1111; isolation: isolate; container-type: inline-size; }
+/* the 3D flap gets its own perspective container, so the letter / pocket never join a 3D sorting context */
+.env__flap-wrap { position: absolute; inset: 0; z-index: 5; perspective: calc(var(--env-w) * 2.4); perspective-origin: 50% 0; pointer-events: none; }
 .env__box > img, .env__face img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .env__inside { z-index: 1; }
 .env__pocket { z-index: 4; filter: drop-shadow(0 -1px 2px rgb(0 0 0 / .28)); }
 .env__box::before { content: ''; position: absolute; inset: 1% 1.2% -1.5%; z-index: 0; background: rgb(0 0 0 / .55); filter: blur(calc(var(--u) * 18)); transform: translateY(calc(var(--u) * 10)); }
 
-.env__flap { position: absolute; inset: 0; z-index: 5; transform-origin: 50% 0.72%; transform-style: preserve-3d; transform: rotateX(calc(var(--flap, 0deg) + var(--peek))); transition: --peek .9s var(--ease-out); pointer-events: none; }
+.env__flap { position: absolute; inset: 0; transform-origin: 50% 0.72%; transform-style: preserve-3d; transform: rotateX(calc(var(--flap, 0deg) + var(--peek))); transition: --peek .9s var(--ease-out); pointer-events: none; }
 .env__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .env__face--back { transform: rotateX(180deg); }
 .env__face::after { content: ''; position: absolute; inset: 0; background: #050602; opacity: var(--shade, 0); -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat; }
-.env__face--front { --mask: url('/img/env-flap-1000.webp'); --shade: var(--shade-front, 0); filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 4) rgb(0 0 0 / .35)); }
+.env__face--front { --mask: url('/img/env-flap-1000.webp'); --shade: var(--shade-front, 0); }
 .env__face--back { --mask: url('/img/env-flap-inner-1000.webp'); --shade: var(--shade-back, .55); }
 .env__face--back::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgb(0 0 0 / .28), transparent 45%); -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat; pointer-events: none; }
 .env__flap-shadow { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #000; opacity: 0; -webkit-mask: url('/img/env-flap-1000.webp') center / 100% 100% no-repeat; mask: url('/img/env-flap-1000.webp') center / 100% 100% no-repeat; filter: blur(calc(var(--u) * 10)); }
@@ -339,7 +342,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* letter */
 .letter-clip { position: absolute; left: 5%; right: 5%; top: 0; bottom: 3.6%; z-index: 3; clip-path: inset(-600vh -12% 0 -12%); pointer-events: none; }
-.letter { position: absolute; left: 0; right: 0; top: 3.6cqw; color: var(--ink); transform: translate3d(0, var(--letter-y, 0px), 0); border: max(9px, 2.6cqw) solid transparent; border-image: url('/img/letter-paper-1400.webp') 42 39 fill / max(9px, 2.6cqw) stretch; filter: drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 18) rgb(0 0 0 / .45)); container-type: inline-size; }
+.letter { position: absolute; left: 0; right: 0; top: 3.6cqw; color: var(--ink); will-change: transform; border: max(9px, 2.6cqw) solid transparent; border-image: url('/img/letter-paper-1400.webp') 42 39 fill / max(9px, 2.6cqw) stretch; filter: drop-shadow(0 calc(var(--u) * 10) calc(var(--u) * 18) rgb(0 0 0 / .45)); container-type: inline-size; }
 .env.is-open .letter { pointer-events: auto; }
 .letter__inner { padding: 3.2cqw 6.6cqw 6cqw; font-weight: 400; font-size: max(13.5px, 2.12cqw); line-height: 1.25; }
 .letter__title { margin: 0 0 .25em; text-align: center; font-family: 'Allegretto Script', cursive; font-weight: 400; font-size: max(44px, 10.6cqw); line-height: 1; -webkit-text-stroke: .01em currentColor; }
@@ -359,6 +362,8 @@ html.lenis, html.lenis body { height: auto; }
   .terms { padding-top: calc(var(--u) * 90); }
   .env-stage { margin-top: calc(var(--u) * 50); }
   .letter__inner { padding: 5cqw 5cqw 8cqw; }
+  .letter { filter: none; box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 24) rgb(0 0 0 / .45); }
+  .env__back { filter: none; }
 }
 
 /* ==========================================================================

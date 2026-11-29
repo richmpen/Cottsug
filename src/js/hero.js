@@ -1,4 +1,5 @@
 import gsap from 'gsap'
+import { isTouch } from './scroll.js'
 
 /** Arch outline (drawn as two halves from the top), intro sequence, parallax. */
 export function initHero(reduce) {
@@ -51,8 +52,8 @@ export function initHero(reduce) {
     gsap.set([left, right], { strokeDasharray: len + 1, strokeDashoffset: 0 })
   }
 
-  if (!reduce) {
-    // slow parallax while leaving the hero
+  if (!reduce && !isTouch) {
+    // slow parallax while leaving the hero (desktop only — see isTouch)
     gsap.to(hero.querySelector('[data-hero-bg]'), {
       yPercent: 14,
       ease: 'none',

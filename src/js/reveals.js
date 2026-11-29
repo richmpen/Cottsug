@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
+import { isTouch } from './scroll.js'
 
 /** Minimal, consistent scroll-in animations. */
 export function initReveals(reduce) {
@@ -61,7 +62,7 @@ export function initReveals(reduce) {
   if (band) {
     gsap.from(band.querySelector('.commission__label'), { y: 26, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: st(band, 'top 88%') })
     gsap.from(band.querySelector('.commission__star'), { autoAlpha: 0, duration: 1.6, ease: 'power2.out', scrollTrigger: st(band, 'top 88%') })
-    gsap.fromTo(
+    if (!isTouch) gsap.fromTo(
       band.querySelector('.commission__bg img'),
       { yPercent: -9 },
       { yPercent: 9, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } },
@@ -74,7 +75,7 @@ export function initReveals(reduce) {
     gsap.from('.socials li', { y: 20, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: st(line, 'top 98%') })
   }
 
-  document.querySelectorAll('[data-parallax]').forEach((el) => {
+  if (!isTouch) document.querySelectorAll('[data-parallax]').forEach((el) => {
     gsap.to(el, {
       yPercent: parseFloat(el.dataset.parallax) || -8,
       ease: 'none',

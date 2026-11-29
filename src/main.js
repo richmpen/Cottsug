@@ -11,6 +11,8 @@ import { initGallery } from './js/gallery.js'
 import { initEnvelope } from './js/envelope.js'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
+// mobile address bar show/hide must not re-layout scroll animations
+ScrollTrigger.config({ ignoreMobileResize: true })
 if (import.meta.env.DEV) window.gsap = gsap // handy for visual QA (slow-motion)
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
