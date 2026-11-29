@@ -37,22 +37,23 @@ export function initSlider({ onOpen } = {}) {
     if (d > M / 2) d -= M
     return d
   }
-  const stateFor = (d) => {
-    const ad = Math.abs(d)
-    const inset = d === 0 ? 0 : (dims.h - dims.sideH) / 2
-    const r = d === 0 ? dims.w / 2 : 0
-    return {
-      x: ad <= 1 ? d * dims.slot : Math.sign(d) * dims.slot * (1.55 + (ad - 2) * 0.25),
-      autoAlpha: ad <= 1 ? 1 : 0,
-      clipPath: `inset(${inset}px 0px ${inset}px 0px round ${r}px)`,
-    }
-  }
+  // Every card keeps the same spacing (x = d · slot) all the way off-stage, so
+  // cards never slide over each other. The pill/rectangle shape is driven by two
+  // numeric CSS variables (vertical inset + corner radius) — no clip-path string
+  // parsing, which browsers serialise in shortened forms.
+  const stateFor = (d) => ({
+    x: d * dims.slot,
+    '--ci': `${d === 0 ? 0 : (dims.h - dims.sideH) / 2}px`,
+    '--cr': `${d === 0 ? dims.w / 2 : 0}px`,
+  })
 
   let prev = items.map(() => 0)
+  let prevVisible = items.map(() => false)
   const layout = (instant = false) => {
     items.forEach((el, i) => {
       const d = offset(i)
       const s = stateFor(d)
+      const visible = Math.abs(d) <= 1
       const wrapped = Math.abs(d - prev[i]) > 1.5
       el.classList.toggle('is-center', d === 0)
       el.style.zIndex = String(10 - Math.abs(d))
@@ -69,14 +70,22 @@ export function initSlider({ onOpen } = {}) {
       const img = el.firstElementChild
       const inner = { xPercent: Math.max(-1, Math.min(1, d)) * -7, scale: d === 0 ? 1 : 1.1 }
       if (instant || wrapped) {
-        gsap.set(el, s)
+        gsap.set(el, { ...s, autoAlpha: visible ? 1 : 0 })
         gsap.set(img, inner)
       } else {
-        const t = { duration: dims.slot < 300 ? 1.05 : 1.25, ease: 'power3.inOut', overwrite: 'auto' }
+        const dur = dims.slot < 300 ? 0.95 : 1.15
+        const t = { duration: dur, ease: 'power3.inOut', overwrite: 'auto' }
         gsap.to(el, { ...s, ...t })
         gsap.to(img, { ...inner, ...t })
+        if (visible !== prevVisible[i]) {
+          // leaving cards fade out early, arriving cards fade in as they slide in
+          gsap.to(el, visible
+            ? { autoAlpha: 1, duration: dur * 0.75, delay: dur * 0.1, ease: 'power2.out', overwrite: 'auto' }
+            : { autoAlpha: 0, duration: dur * 0.5, ease: 'power2.out', overwrite: 'auto' })
+        }
       }
       prev[i] = d
+      prevVisible[i] = visible
     })
   }
 
