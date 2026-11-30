@@ -5,6 +5,8 @@ import {
   sealToken, setToken, textToB64,
 } from './backend.js'
 import { prepareImage, slug } from './images.js'
+import { loadStats, renderStats } from './stats.js'
+import { NO_COUNT_KEY } from '../visits.js'
 
 const DEFAULT_ALT = 'Illustration by Cottsug'
 const LINKS = [
@@ -88,6 +90,7 @@ function build() {
           <button type="button" role="tab" class="is-active" data-tab="works">Портфолио</button>
           <button type="button" role="tab" data-tab="links">Ссылки</button>
           <button type="button" role="tab" data-tab="access">Доступ</button>
+          <button type="button" role="tab" data-tab="stats">Статистика</button>
         </nav>
         <button class="adm__x" type="button" aria-label="Закрыть" data-close><span></span><span></span></button>
       </header>
@@ -105,6 +108,14 @@ function build() {
 
         <div class="adm__pane" data-pane="links">
           <div class="adm__fields" data-links></div>
+        </div>
+
+        <div class="adm__pane" data-pane="stats">
+          <div class="adm-stats" data-stats><p class="adm__hint">Загружаю статистику…</p></div>
+          <div class="adm-stats__foot">
+            <label class="adm__check"><input type="checkbox" data-nocount> Не считать мои визиты с этого устройства</label>
+            <p class="adm__hint">Визит — одна сессия браузера (перезагрузки не считаются), уникальные — разные браузеры за месяц. IP и личные данные не собираются. Устройства, где подключён токен админки, не учитываются. Прошедшие месяцы сохраняются в репозиторий (<code>content/stats.json</code>).</p>
+          </div>
         </div>
 
         <div class="adm__pane" data-pane="access">
@@ -182,8 +193,16 @@ function build() {
     t.addEventListener('click', () => {
       root.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('is-active', x === t))
       root.querySelectorAll('[data-pane]').forEach((p) => p.classList.toggle('is-active', p.dataset.pane === t.dataset.tab))
+      if (t.dataset.tab === 'stats') showStats()
     }),
   )
+
+  // "don't count me" on this device
+  const noCount = root.querySelector('[data-nocount]')
+  try { noCount.checked = !!localStorage.getItem(NO_COUNT_KEY) } catch { /* ignore */ }
+  noCount.addEventListener('change', () => {
+    try { noCount.checked ? localStorage.setItem(NO_COUNT_KEY, '1') : localStorage.removeItem(NO_COUNT_KEY) } catch { /* ignore */ }
+  })
 
   // files
   const drop = root.querySelector('[data-drop]')
@@ -295,6 +314,29 @@ function build() {
   })
 
   root.querySelector('[data-publish]').addEventListener('click', publish)
+}
+
+let statsLoading = false
+async function showStats() {
+  if (statsLoading) return
+  statsLoading = true
+  const el = root.querySelector('[data-stats]')
+  try {
+    const archive = JSON.parse(await readFile('content/stats.json').catch(() => '{"months":{}}'))
+    archive.months ||= {}
+    const data = await loadStats(archive)
+    renderStats(el, data)
+    // keep finished months in the repo, so the history never depends on the counter service
+    if (data.toArchive.length && (isDev || getToken())) {
+      for (const m of data.toArchive) archive.months[m] = data.live[m]
+      archive.months = Object.fromEntries(Object.entries(archive.months).sort(([a], [b]) => a.localeCompare(b)))
+      commit({ message: `Admin: archive visit stats (${data.toArchive.join(', ')})`, files: [jsonFile('content/stats.json', archive)] }).catch(() => {})
+    }
+  } catch (e) {
+    el.innerHTML = `<p class="adm__status is-err">${esc(e.message)}</p>`
+  } finally {
+    statsLoading = false
+  }
 }
 
 function showLogin() {

@@ -9,6 +9,7 @@ import { initReveals } from './js/reveals.js'
 import { initSlider } from './js/slider.js'
 import { initGallery } from './js/gallery.js'
 import { initEnvelope } from './js/envelope.js'
+import { countVisit } from './js/visits.js'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 // mobile address bar show/hide must not re-layout scroll animations
@@ -43,6 +44,8 @@ const start = () => {
   ScrollTrigger.refresh()
 }
 document.fonts?.ready ? document.fonts.ready.then(start) : start()
+
+countVisit()
 
 // jump to a hash on first load (after layout settles)
 if (location.hash) {
